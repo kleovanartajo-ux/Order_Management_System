@@ -1,0 +1,69 @@
+CREATE DATABASE IF NOT EXISTS Order_Managemnet_System;
+USE Order_Managemnet_System;
+
+CREATE TABLE IF NOT EXISTS USERS (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('admin', 'user') DEFAULT 'user'
+);
+
+CREATE TABLE IF NOT EXISTS CUSTOMERS (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(255) NOT NULL,
+    last_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    phone VARCHAR(20)
+);
+
+CREATE TABLE IF NOT EXISTS PRODUCTS (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    category_id INT
+);
+
+CREATE TABLE IF NOT EXISTS INVENTORY (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT UNIQUE NOT NULL,
+    quantity_available INT NOT NULL DEFAULT 0,
+    warehouse_location VARCHAR(255),
+    FOREIGN KEY (product_id) REFERENCES PRODUCTS(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS ORDERS (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status ENUM('pending', 'processed', 'shipped', 'delivered', 'cancelled') DEFAULT 'pending',
+    total_amount DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    FOREIGN KEY (customer_id) REFERENCES CUSTOMERS(id)
+);
+
+CREATE TABLE IF NOT EXISTS ORDER_ITEMS (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    unit_price_at_purchase DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES ORDERS(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES PRODUCTS(id)
+);
+
+CREATE TABLE IF NOT EXISTS PAYMENTS (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT UNIQUE NOT NULL,
+    payment_method VARCHAR(50),
+    status ENUM('pending', 'completed', 'failed') DEFAULT 'pending',
+    amount DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES ORDERS(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS SHIPMENTS (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT UNIQUE NOT NULL,
+    tracking_number VARCHAR(100) UNIQUE,
+    carrier VARCHAR(100),
+    shipped_at DATETIME,
+    FOREIGN KEY (order_id) REFERENCES ORDERS(id) ON DELETE CASCADE
+);

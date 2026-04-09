@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMS - Order Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1><i class="fas fa-boxes"></i> OMS</h1>
+            <ul>
+                <li><a href="#" id="nav-dashboard">Dashboard</a></li>
+                <li><a href="#" id="nav-customers">Customers</a></li>
+                <li><a href="#" id="nav-products">Products</a></li>
+                <li><a href="#" id="nav-orders">Orders</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="content">
+            <!-- Dynamic content loads here -->
+        </div>
+    </main>
+
+    <!-- Modal for Forms -->
+    <div id="modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2 id="modal-title">Title</h2>
+            <form id="modal-form">
+                <div id="form-fields"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
